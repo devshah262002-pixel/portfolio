@@ -40,9 +40,9 @@ def experience_phrase(today=None):
 SUMMARY = (
     f"Senior QA Engineer and SDET with {experience_phrase()} owning quality end to end - test "
     "strategy, automation across web, Android and desktop, and WCAG 2.1 / 2.2 AA "
-    "accessibility. Sole quality owner on a live React 19 and Hono / PostgreSQL platform, "
-    "where I authored a 1,028-case suite, built the team's test-management tooling as a "
-    "deployed product, and merged 206 commits into the product itself."
+    "accessibility. Sole quality owner on MEL, a live React 19 and Hono / PostgreSQL platform, "
+    "where I authored a 1,028-case suite, built the team's test-management tooling and merged "
+    "380+ commits into the product; also QA on Blimey, an e-learning app for screen-reader users."
 )
 
 # Skills sit high on the page: recruiters scan for them, and ATS keyword
@@ -96,8 +96,9 @@ EXPERIENCE = [
             "Built the team's test-management tooling as a deployed product, replacing a manual "
             "reconciliation across Excel, Jira and a screenshots folder.",
             "Led accessibility to WCAG 2.1 / 2.2 AA and remediated the findings in the product "
-            "code myself - 206 of my commits (~50,000 lines) are merged across the frontend and "
-            "backend.",
+            "code myself - 380+ of my commits are merged across the frontend and backend.",
+            "Test Blimey, an accessibility-first e-learning app (since Jun 2026): functional and "
+            "screen-reader testing, defect reporting and requirements-versus-code analysis.",
             "Drove UAT cycles end to end, producing the sign-off packages, release notes and "
             "production readiness reports the client signs against.",
         ],
@@ -132,14 +133,26 @@ PROJECTS = [
         ),
         "did": (
             "Owned quality end to end: authored the 1,028-case suite with per-role variants "
-            "and ran a wireframe-versus-build comparison across every Master Data entity, so "
-            "specification drift surfaced before UAT. Caught defects that passed happy-path "
+            "and caught defects that passed happy-path "
             "scripts - an offline sync cursor silently dropping same-tick records, and future "
             "dates accepted as a date of birth. Also shipped production code: the settlement "
             "follow-up scheduler and an app-wide centre/state scope switcher across API and UI. "
-            "Built the self-contained Appium and emulator harness - pinned JDK, Android SDK, AVD "
-            "and a Docker APK pipeline - that extended the same coverage to the Tauri Android and "
-            "Windows desktop builds."
+            "Built the Appium, emulator and Docker harness covering the Android and Windows builds."
+        ),
+    },
+    {
+        "name": "Blimey",
+        "org": "Codesage for EnAble India - since Jun 2026",
+        "stack": "React 18, TypeScript, Tauri, NestJS, PostgreSQL, screen readers",
+        "what": (
+            "Accessibility-first e-learning platform teaching computer skills to screen-reader "
+            "users: offline-capable desktop, web and mobile clients with five user roles."
+        ),
+        "did": (
+            "Functional and screen-reader testing across the learner, course-creation, review and "
+            "admin flows, plus defect reporting. Compared walkthroughs with the "
+            "actual code during the product takeover, logging gaps in scoring, permissions and "
+            "offline sync, and built a React prototype of a simpler role model."
         ),
     },
     {
@@ -148,13 +161,11 @@ PROJECTS = [
         "stack": "Vercel serverless, Upstash Redis, Playwright, Python, Jira REST API",
         "what": (
             "Internal test-management product built to replace reconciling test cases in Excel, "
-            "bugs in Jira and evidence in a screenshots folder. One screen unifying 1,028 test "
-            "cases, run history and a Jira board."
+            "bugs in Jira and evidence in a screenshots folder."
         ),
         "did": (
-            "Sole designer, engineer and maintainer across 95 commits. Built the Python step "
-            "compiling UAT workbooks into a static page, serverless routes behind cookie-gated "
-            "edge middleware, and Redis-backed shared status. Added a live QA queue where a "
+            "Sole designer, engineer and maintainer across 95 commits. Built the "
+            "UAT workbook compiler, serverless API and Redis-backed shared status. Added a live QA queue where a "
             "Playwright watcher picks up requested tests, runs them unattended and posts "
             "results back to Jira with screenshots attached."
         ),
@@ -164,13 +175,11 @@ PROJECTS = [
         "org": "Codesage for EnAble India",
         "stack": "axe-core, Playwright, TypeScript, screen readers, eslint-plugin-jsx-a11y",
         "what": (
-            "WCAG 2.1 / 2.2 AA conformance across two products whose users are, by definition, "
-            "the people most affected by inaccessible interfaces."
+            "WCAG 2.1 / 2.2 AA conformance across two products for people with disabilities."
         ),
         "did": (
-            "Built the axe-core and Playwright scan framework with keyboard, tab-order and "
-            "OTP-navigation specs, plus a custom Node checker emitting per-module Excel "
-            "reports for non-technical stakeholders. Ran the manual passes automation cannot "
+            "Built the axe-core and Playwright scan framework with keyboard and tab-order specs and "
+            "per-module Excel reports. Ran the manual passes automation cannot "
             "cover - focus continuity, live-region announcements, table semantics - and verified "
             "reflow from 320px to 1920px at 200-400% zoom, then remediated the findings in the "
             "product code myself."
@@ -185,9 +194,8 @@ PROJECTS = [
             "a curated corpus with a voice interface, delivered across eight repositories."
         ),
         "did": (
-            "Owned the WCAG 2.1 AA audit and the automated functional suite. A semantic "
-            "search engine has no fixed expected output, so I asserted on properties that hold "
-            "regardless of the model's response: answers stay grounded and sourced, guardrails "
+            "Owned the WCAG 2.1 AA audit and the automated functional suite. AI output is "
+            "not fixed, so I asserted on properties that must always hold: answers stay grounded and sourced, guardrails "
             "hold on out-of-scope input, and the interface stays operable by keyboard and screen "
             "reader while an answer streams."
         ),
@@ -203,8 +211,8 @@ PROJECTS = [
         ),
         "did": (
             "Built end-to-end Playwright regression across customers, drivers, fleet and the "
-            "journey lifecycle, concentrating on state transitions rather than individual "
-            "screens because that is where the defects lived. Covered filter edge cases where "
+            "journey lifecycle, "
+            "concentrating on state transitions. Covered filter edge cases where "
             "combinations failed, ran XSS and boundary probes against free-text fields "
             "rendered into control-room dashboards, and automated Excel reporting."
         ),
@@ -221,9 +229,7 @@ PROJECTS = [
         "did": (
             "Automated Dashboard, Appointments, Billing, Reports, Users and Inquiries across web, "
             "Android and iOS from one unified codebase, with Cucumber scenarios readable by "
-            "non-technical stakeholders. On the wellness platform I supplied the role as test "
-            "data rather than baking it into each spec, so four roles reused one suite. Drove the "
-            "70% regression automation and 600+ cases per release."
+            "non-technical stakeholders."
         ),
     },
 ]

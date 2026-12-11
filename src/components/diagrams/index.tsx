@@ -428,11 +428,53 @@ function UnifiedDiagram({ caption }: { caption: string }) {
   );
 }
 
+/* --------------------------------------------------------------- Blimey */
+function BlimeyDiagram({ caption }: { caption: string }) {
+  const m = "mk-blimey";
+  const steps = [
+    { t: "Create", s: "course creator" },
+    { t: "Review", s: "content reviewer" },
+    { t: "Publish", s: "content admin" },
+    { t: "Learn", s: "hints, 3 attempts" },
+    { t: "Test", s: "one attempt, scored" },
+  ];
+  return (
+    <Figure
+      caption={caption}
+      viewBox="0 0 900 310"
+      label="Blimey course lifecycle: a course creator creates a course, a content reviewer reviews it and a content admin publishes it. Learners then practise in Learn mode and are scored in Test mode. Their progress is kept in a local offline store and synced to a NestJS API backed by PostgreSQL."
+    >
+      <Defs id={m} />
+      <LaneLabel x={30} y={40} text="Course lifecycle" />
+      {steps.map((st, i) => {
+        const x = 30 + i * 172;
+        return (
+          <g key={st.t}>
+            <Box x={x} y={56} w={150} h={62} title={st.t} sub={st.s} tone={i < 3 ? "a" : "c"} />
+            {i < steps.length - 1 && (
+              <Arrow x1={x + 150} y1={87} x2={x + 168} y2={87} marker={m} />
+            )}
+          </g>
+        );
+      })}
+      <LaneLabel x={30} y={186} text="Learner progress" />
+      <Arrow x1={621} y1={118} x2={621} y2={196} marker={m} />
+      <Box x={546} y={200} w={322} h={62} title="Local store" sub="works offline" tone="c" dashed />
+      <Arrow x1={546} y1={231} x2={456} y2={231} marker={m} />
+      <Box x={252} y={200} w={200} h={62} title="NestJS API" sub="roles · sync" tone="b" />
+      <Arrow x1={252} y1={231} x2={204} y2={231} marker={m} />
+      <Box x={30} y={200} w={170} h={62} title="PostgreSQL" sub="courses · progress" tone="d" />
+    </Figure>
+  );
+}
+
 /* ------------------------------------------------------------- selector */
 export function ProjectDiagram({ name, caption }: { name: string; caption: string }) {
   switch (name) {
     case "mel":
       return <MelDiagram caption={caption} />;
+    case "blimey":
+      return <BlimeyDiagram caption={caption} />;
     case "dashboard":
       return <DashboardDiagram caption={caption} />;
     case "a11y":

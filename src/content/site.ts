@@ -17,8 +17,8 @@ export const site = {
   // Getters, so date-derived figures are worked out at render time, not frozen at build.
   get intro() {
     return [
-      `I am a Senior QA Engineer and SDET with ${experiencePhrase()} in test automation, currently owning quality end to end on MEL — a live platform that helps people with disabilities move through skill training, employment and post-placement support.`,
-      "My work does not stop at finding defects. I write the test strategy, automate the regression suite across web, Android and desktop, enforce WCAG 2.2 AA, and build the internal tooling my team runs its testing on. When a fix is faster to ship than to describe, I ship it — 206 of my commits are merged into the product's own React and Hono codebases.",
+      `I am a Senior QA Engineer and SDET with ${experiencePhrase()} in test automation, currently owning quality end to end on MEL — a live platform that helps people with disabilities move through skill training, employment and post-placement support. I also test Blimey, an e-learning app built for screen-reader users.`,
+      "My work does not stop at finding defects. I write the test strategy, automate the regression suite across web, Android and desktop, enforce WCAG 2.2 AA, and build the internal tooling my team runs its testing on. When a fix is faster to ship than to describe, I ship it — more than 380 of my commits are merged into the product's own React and Hono codebases.",
     ];
   },
   pillars: [
@@ -47,7 +47,7 @@ export const site = {
     return [
       { value: experienceYears().toFixed(1), label: "years in QA automation" },
       { value: "1,028", label: "test cases authored & owned" },
-      { value: "206", label: "commits merged to production code" },
+      { value: "380+", label: "commits merged to production code" },
       { value: "WCAG 2.2", label: "AA enforced across the product" },
     ];
   },
@@ -79,9 +79,10 @@ export const experience: ExperienceEntry[] = [
       "Own end-to-end quality on MEL, a React 19 and Hono / PostgreSQL platform serving people with disabilities across skill training, employment and post-placement support.",
       "Authored and maintain a 1,028-case test suite across Candidates, Trainings, Courses, Centres, Campaigns, Settlements, Workplace Support, Committees and Master Data.",
       "Built the MEL Test Dashboard — a deployed test-management product with a Playwright runner and two-way Jira integration.",
+      "Test Blimey, an accessibility-first e-learning app for screen-reader users, since June 2026 — functional and screen-reader testing, defect reporting and takeover analysis.",
       "Extended coverage to the Tauri Android and Windows desktop builds with a self-contained Appium and emulator harness.",
       "Enforced WCAG 2.1 / 2.2 AA and responsive coverage across every breakpoint, and led the in-product accessibility remediation sweep.",
-      "Shipped 206 merged commits of feature and fix code across the frontend and backend when a fix was faster to write than to hand off.",
+      "Shipped 380+ merged commits of feature and fix code across the frontend and backend when a fix was faster to write than to hand off.",
     ],
   },
   {

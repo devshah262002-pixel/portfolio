@@ -40,8 +40,8 @@ export const projects: Project[] = [
       { value: "1,028", label: "test cases authored & owned" },
       { value: "22", label: "feature modules under test" },
       { value: "3", label: "languages (EN / HI / KN)" },
-      { value: "206", label: "of my commits merged" },
-      { value: "~50k", label: "lines of product code written" },
+      { value: "380+", label: "of my commits merged" },
+      { value: "9", label: "role types covered" },
     ],
     tags: ["React 19", "Hono", "PostgreSQL", "Playwright", "Tauri", "WCAG 2.2 AA"],
     diagram: "mel",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
       {
         heading: "Where I crossed into the codebase",
         body:
-          "On a small team, handing over a one-line fix costs more than writing it. Over six months, 206 of my commits were merged across the frontend and backend — roughly 50,000 lines added. Several shipped as matched frontend and backend pairs on the same ticket.",
+          "On a small team, handing over a one-line fix costs more than writing it. More than 380 of my commits are merged across the frontend and backend. Several shipped as matched frontend and backend pairs on the same ticket.",
         bullets: [
           "Settlement module and the 45- and 90-day follow-up scheduler, including sequence gating and draft persistence",
           "An application-wide centre and state scope switcher — API and UI, one ticket",
@@ -141,6 +141,63 @@ export const projects: Project[] = [
     ],
     confidential:
       "MEL holds personal data belonging to people with disabilities, and the repositories are private client work. This case study describes architecture and process only — no screenshots, no records, no source.",
+  },
+
+  {
+    slug: "blimey",
+    name: "Blimey",
+    tagline:
+      "Testing an e-learning platform where the screen reader is the primary interface, and learners practise inside real Windows and Office apps.",
+    org: "Codesage · EnAble India",
+    period: "Jun 2026 — Present",
+    role: "Senior QA Engineer — functional, accessibility and takeover QA",
+    kind: "Accessible e-learning · Desktop, web, mobile",
+    featured: true,
+    order: 1.5,
+    summary:
+      "Blimey teaches computer skills to people who use screen readers. Learners study courses, practise with hints in Learn mode, then prove it in Test mode — including tasks performed in real Windows and Office applications. Course creators author the content, reviewers check it, and admins publish it. Codesage is taking the product over, and I work on its quality.",
+    metrics: [
+      { value: "5", label: "user roles" },
+      { value: "2", label: "exercise modes (Learn / Test)" },
+      { value: "4", label: "interface languages" },
+    ],
+    tags: ["Screen readers", "React 18", "Tauri", "NestJS", "PostgreSQL"],
+    diagram: "blimey",
+    diagramCaption:
+      "Blimey course lifecycle — a course is authored, reviewed and published, then reaches learners who can work offline.",
+    blocks: [
+      {
+        heading: "The testing problem",
+        body:
+          "For most products a screen reader is one more way in. Here it is the main one, so lost focus or a missing announcement blocks the learner completely. Exercises also leave the app: a learner may be asked to copy a row in Excel, and Blimey has to judge whether they did.",
+        bullets: [
+          "Learn mode and Test mode share screens but follow different rules for attempts, hints and resuming",
+          "Learners can work offline, and their progress has to sync back correctly",
+          "Five roles, with permissions that must agree between the app and the server",
+        ],
+      },
+      {
+        heading: "What I do",
+        bullets: [
+          "Functional testing across the learner, course-creation, review and admin flows",
+          "Screen-reader and keyboard testing of the learner experience",
+          "Defect reports and test scenarios covering scoring, course creation, permissions and sync",
+          "Questions and blockers raised with the outgoing vendor through a shared tracker",
+        ],
+      },
+      {
+        heading: "Taking over a product",
+        body:
+          "A walkthrough describes what a team believes it built. I compared those sessions with the code and recorded where they differed, so the new team inherits the system as it is. The role setup was confusing enough that I built a clickable React prototype of a simpler one.",
+      },
+    ],
+    stack: [
+      { group: "Clients", items: ["React 18", "TypeScript", "Tauri / Rust", "XState", "Dexie offline store"] },
+      { group: "Backend", items: ["NestJS", "PostgreSQL", "NATS", "Azure Blob", "Speech-to-text"] },
+      { group: "Quality", items: ["Screen readers", "Keyboard testing", "Test scenarios", "Defect reporting"] },
+    ],
+    confidential:
+      "Blimey is private client work. This case study describes the product and my process only — no source, no learner data and no open defects.",
   },
 
   {
